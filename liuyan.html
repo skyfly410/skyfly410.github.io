@@ -176,6 +176,38 @@ body {
                 cursor: pointer; /* 设置鼠标悬停时的光标形状 */
             
             } 
+
+            .file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.file-btn {
+  display: inline-block;
+  background: #007bff;
+  color: #fff;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.preview-box {
+  margin-top: 10px;
+}
+
+.preview-box img {
+  max-width: 100%;
+  max-height: 330px;
+  border: 1px solid #ccc;
+  display: none;
+  object-fit: contain;
+}
+
 @media (max-width:768px) {
     .my-select {
         width: 250px;
@@ -183,26 +215,18 @@ body {
         display:block;
         margin:8px auto;
     }
-    input[type="file"] {
-        width:50%;
-        box-sizing:border-box;
-        display:block;
-        margin:10px auto;
-    }
-    input[type="file"]::file-selector-button {
-        padding: 5px 12px;
-        background:#2277dd;
-        color:#fff;
-        border:none;
-        border-radius:4px;
-    }
-    input[type="file"]::-webkit-file-upload-button {
-        padding: 5px 12px;
-        background:#0099ff;
-        color:#fff;
-        border:none;
-        border-radius:4px;
-    }
+    
+    .file-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+  }
+
+    .preview-box {
+    text-align: center;
+  }
 }
         </style>
 
@@ -255,9 +279,26 @@ s.parentNode.insertBefore(hm, s);
 <b><label>性别:</label></b><br>
 <select name="性别" title="请选择您的性别" class="my-select" required=""> <option value="">请选择您的性别</option> <option value="男">男</option> <option value="女">女</option> </select><br><br>
 
-<b><label>照片/头像/截图文件（选填）:</label></b><br>
-<input type="file" title="请上传一张图片" name="图片" accept="image/*">
-<p style="color:red;">重要提醒：上传的图片不能超过10MB，否则留言失败！</p><br><br>
+<b><label>照片/头像/截图文件（选填）:</label></b><br><br> 
+<div>
+<input type="file" title="只要选择一张就行了！" name="图片"  id="imgUpload" accept="image/*" class="file-input">
+<label for="imgUpload" class="file-btn">上传图片</label>
+  <div class="preview-box">
+    <img id="previewImg" alt="预览缩略图">
+<button id="closeImgBtn"
+style="display:none;
+margin-top:6px;
+border:none;
+background-color:pink;
+color:white;
+font-size:10px;
+"
+onmouseover="this.style.backgroundColor='red'"
+onmouseout="this.style.backgroundColor='pink'"
+>×取消上传</button>
+  </div>
+<p style="color:red;">重要提醒：图片总大小不能超过10MB，否则留言失败！</p>
+</div>
 
 <b><label>手机号码:</label></b><br>
 <input type="tel" name="手机号" pattern="\d*" title="这里要的是手机号码，只能输入数字，不能包含其他字符" placeholder="您的常用手机号（选填）" style="width: 300px;padding:6px;"><br><br>
@@ -266,7 +307,7 @@ s.parentNode.insertBefore(hm, s);
 <input type="email" name="邮箱" placeholder="您的任意一个Email（选填）" style="width: 300px;padding:6px;"><br><br>
 
 <b><label>留言内容:</label></b><br>
-<textarea title="请输入您要对我说的内容，让我知道您的真实诉求" name="内容" style="resize:vertical; width: 300px; min-height:80px; max-height:500px;" placeholder="说出您的心中所想吧！比如优化建议或者想法......" rows="6" style="width: 350px;padding:6px;" required=""></textarea><br><br>
+<textarea title="请输入您要对我说的内容，让我知道您的真实诉求" name="内容" style="resize:vertical; width: 500px; min-height:80px; max-height:500px;" placeholder="说出您的心中所想吧！比如优化建议或者想法......" rows="6" style="width: 350px;padding:6px;" required=""></textarea><br><br>
 
 <input type="hidden" name="_captcha" value="false">
                 
@@ -287,5 +328,35 @@ s.parentNode.insertBefore(hm, s);
               menu.classList.toggle('open');
             }
         </script>
-    </body>
+        <script>
+const uploadInput = document.getElementById('imgUpload');
+const uploadBtn = document.getElementById('uploadBtn');
+const previewImg = document.getElementById('previewImg');
+const closeImgBtn = document.getElementById('closeImgBtn');
+
+// 选图预览
+uploadInput.onchange = function(){
+  const file = this.files[0];
+  if(!file) return;
+  if(file.size > 10 * 1024 * 1024){
+    alert("图片不能超过10MB");
+    return;
+  }
+  previewImg.src = URL.createObjectURL(file);
+  previewImg.style.display = 'block';
+  closeImgBtn.style.display = 'block';
+}
+
+// 关闭图片的函数
+function closeImage(){
+  uploadInput.value = ''; // 清空文件选择
+  previewImg.src = '';
+  previewImg.style.display = 'none';
+  closeImgBtn.style.display = 'none';
+}
+
+// 绑定关闭按钮点击
+closeImgBtn.onclick = closeImage;
+</script>
+</body>
 </html>
