@@ -276,7 +276,8 @@ s.parentNode.insertBefore(hm, s);
             onsubmit="setTimeout(()=>location.href='https://skyfly410.github.io/thanks.html',1500)">
 
 <b><label>称呼:</label></b><br>
-<input type="text" title="请留下您的尊称" name="称呼" placeholder="您的姓名或者网名都可以" style="width: 300px;padding:6px;" required=""><br><br>
+<input type="text" title="请留下您的尊称" name="称呼" placeholder="您的姓名或者网名都可以" 
+style="width: 300px;padding:6px;" required=""><br><br>
 
 <b><label>性别:</label></b><br>
 <select name="性别" title="请选择您的性别" class="my-select" required=""> <option value="">请选择您的性别</option>
@@ -296,11 +297,10 @@ margin-top:6px;
 border:none;
 background-color:pink;
 color:white;
-font-size:13px;
-"
+font-size:13px;"
 onmouseover="this.style.backgroundColor='red'"
-onmouseout="this.style.backgroundColor='pink'"
->×取消上传</button>
+onmouseout="this.style.backgroundColor='pink'">
+×取消上传</button>
   </div>
 <p style="color:red;background-color:#fff9dd;width:320px;">重要提醒：图片总大小不能超过10MB，否则留言失败！</p>
 </div><br><br>
@@ -337,6 +337,7 @@ placeholder="说出您的心中所想吧！比如优化建议或者想法......"
               menu.classList.toggle('open');
             }
         </script>
+        
         <script>
 const uploadInput = document.getElementById('imgUpload');
 const uploadBtn = document.getElementById('uploadBtn');
