@@ -141,13 +141,111 @@ body {
 }
 
 /* 分享链接文字颜色 */
-.i-link-wangpan:link,
-.i-link-wangpan:visited {
-  color: #06A7FF;
-  text-decoration: none;
+            
+.i-link-wangpan {
+
+  display: block;
+
+  margin: 18px 0;
+
+  text-align: left;
+
+  padding-left: 8px;
+
+  font-size: 20px;
+
 }
+            
+.i-link-wangpan:link,
+
+.i-link-wangpan:visited {
+
+  color: #06A7FF;
+
+  text-decoration: none;
+
+}
+
 .i-link-wangpan:hover {
+
   color: #C4B0FF;
+
+}
+         
+/* 文字链接底图 */   
+.res-content{
+
+    background-image: url("https://s21.ax1x.com/2024/08/17/pACft8e.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    background-color: rgba(255,255,255,0.78);
+
+    background-blend-mode: overlay;
+
+    width: fit-content;
+
+    margin: 60px auto;
+
+    padding: 40px 60px;
+
+    text-align: center;
+
+}
+
+.res-content img{
+
+    margin-bottom:16px;
+
+}
+
+.res-content a{
+
+    display:block;
+
+    color:#2888e8;
+
+    font-size:20px;
+
+    margin:30px 0;  
+    
+            }
+       
+/* 分页样式 */     
+.pagination{
+
+    text-align:center;
+
+    margin:20px 0;
+
+}
+
+.pagination a{
+
+    display:inline-block;
+
+    padding:6px 12px;
+
+    margin:0 4px;
+
+    background:#40a8f5;
+
+    color:#fff;
+
+    text-decoration:none;
+
+    border-radius:4px;
+
+}
+
+.pagination a.active{
+
+    background:#1f76c2;
+
 }
     </style> 
     </head>
@@ -165,10 +263,11 @@ body {
         </div>
         <br> <br> <br>
         <center>
-<img src="https://s21.ax1x.com/2024/08/17/pACft8e.jpg" height="100" width="100">
-<br><br>
-<h3><p style="text-align: left;justify-content: center;align-items: center;width: 38%;"><a href="https://pan.baidu.com/s/1hrNWKZU?pwd=0" class="i-link-wangpan" target="_blank">Photoshop CS4免费破解版在线下载</a></p></h3>		
-<h3><p style="text-align: left;justify-content: center;align-items: center;width: 38%;"><a href="https://pan.baidu.com/s/1I8nOJI1JWkwnle08hV7rZg?pwd=djbd" class="i-link-wangpan" target="_blank">Adobe CC2017全套软件免费破解版在线下载</a></p></h3>
+<div class="res-content">
+       <br> <br>  
+<div id="list-box"></div>
+</div>
+<div class="pagination" id="page-box"></div>
 	<br><br><br>
             <hr>
             <a href="jszc.html">
@@ -182,5 +281,78 @@ body {
               menu.classList.toggle('open');
             }
         </script>
+         <script>
+             
+           //资源加在这里
+const allRes = [
+
+    {name:"Photoshop CS4免费破解版在线下载",url:"https://pan.baidu.com/s/1hrNWKZU?pwd=0"},
+
+    {name:"Adobe CC2017全套软件免费破解版在线下载",url:"https://pan.baidu.com/s/1I8nOJI1JWkwnle08hV7rZg?pwd=djbd#list/path=%2F&vmode=list"},
+
+    {name:"premire CS3中文版免费破解版在线下载",url:"https://pan.baidu.com/s/1yaRJsD0VAvLugZYRGiszvg?pwd=eatg"},
+
+    {name:"SAI绘图软件免费在线下载",url:"https://pan.baidu.com/s/1498aGpsGk89tlHdNPXNfoQ?pwd=dsmi"},
+
+    {name:"Excel全套教程下载",url:"https://pan.baidu.com/s/13-aqPYcHUQT0uW9F2x_jbg?pwd=auF6"},
+
+    {name:"动漫电影《你的名字》插图免费在线下载",url:"https://pan.baidu.com/s/1i5qcihf?pwd=d28y"}
+
+];
+
+const perPage = 2; // 每页展示的条数
+
+let current = 1;
+     
+function render(){
+
+    const totalPage = Math.ceil(allRes.length / perPage);
+
+    // 渲染列表
+
+    const start = (current - 1) * perPage;
+
+    const pageData = allRes.slice(start, start + perPage);
+
+    let listHtml = "";
+
+    pageData.forEach(item=>{
+
+        listHtml += `<a  class="i-link-wangpan" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.name}</a>`;
+
+    })
+
+    document.getElementById("list-box").innerHTML = listHtml;
+
+    // 渲染分页按钮
+
+    let pageHtml = "";
+
+    if(current>1) pageHtml += `<a href="#" onclick="goPage(${current-1})">上一页</a>`;
+
+    for(let i=1;i<=totalPage;i++){
+
+        pageHtml += `<a href="#" onclick="goPage(${i})" class="${i===current?'active':''}">${i}</a>`;
+
+    }
+
+    if(current < totalPage) pageHtml += `<a href="#" onclick="goPage(${current+1})">下一页</a>`;
+
+    document.getElementById("page-box").innerHTML = pageHtml;
+
+}
+
+function goPage(p){
+
+    event.preventDefault();
+
+    current = p;
+
+    render();
+
+}
+
+render();      
+         </script>
 </body>
 </html>
