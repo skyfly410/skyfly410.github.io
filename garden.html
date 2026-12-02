@@ -2,6 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="zh-CN" lang="zh-CN">
     <head>
         <link rel="icon" href="https://s21.ax1x.com/2024/08/05/pkv8xdH.png" type="image/png">
+ <link rel="stylesheet" href="picbig.css">
         <meta charset="utf-8">
         <style type="text/css">
             
@@ -33,7 +34,7 @@
             
                     * {font-family:'kaiti';}
         </style>
-        <title>skyfly（翔哥）的家园-秘密花园</title>
+        <title>skyfly（翔哥）的家园-光影花园</title>
         <meta name="description" content="这是我的个人相册网站，欢迎浏览并留言。">
         <meta name="keywords" content="相册, 留言板, 个人网站">
         <meta name="author" content="skyfly410">
@@ -146,67 +147,103 @@
             });
         </script>
         <style>
-                button, input[type="submit"] {
-            
-                padding: 10px 20px; /* 设置内边距 */
-            
-                border: none; /* 移除边框 */
-            
-                border-radius: 5px; /* 设置边框圆角 */
-            
-                background-color: #007bff; /* 设置背景颜色 */
-            
-                color: white; /* 设置文字颜色 */
-            
-                font-size: 16px; /* 设置字体大小 */
-            
-                cursor: pointer; /* 设置鼠标悬停时的光标形状 */
-            
-            }
-            
-                button, input[type="reset"] {
-            
-                padding: 10px 20px; /* 设置内边距 */
-            
-                border: none; /* 移除边框 */
-            
-                border-radius: 5px; /* 设置边框圆角 */
-            
-                background-color: #007bff; /* 设置背景颜色 */
-            
-                color: white; /* 设置文字颜色 */
-            
-                font-size: 16px; /* 设置字体大小 */
-            
-                cursor: pointer; /* 设置鼠标悬停时的光标形状 */
-            
-            }
+body {
 
-@media (max-width:768px) {
-    input[type="reset"] {
-        display: block; 
-        width: 72px; 
-        box-sizing: border-box; 
-        margin: 10px auto; 
-        padding: 8px 0;  
-    }
+  font-size: 18px;
+
 }
 
-                input[type="text"], input[type="password"] {
-            
-                width: 190px; /* 设置宽度 */
-            
-                padding: 5px; /* 添加内边距 */
-            
-                border: 1px solid #ccc; /* 设置边框 */
-            
-                border-radius: 5px; /* 设置边框圆角 */
-            
-                font-size: 16px; /* 设置字体大小 */
-            
-            }
-body {
-  font-size: 18px;
+
+.note-item{
+
+  background:#E5E9FB;
+
+  padding:23px;
+
+  border-radius:12px;
+
+  margin-bottom:16px;
+
+}
+
+.note-item img{
+
+  width:30px;
+    
+  height:120px;
+
+  border-radius:8px;
+
+  margin:12px 0;
+
+  display:block;
+
+}
+
+.note-item p{
+
+  font-size:16px;
+
+  color:#444;
+
+}
+    
+.container{
+
+  max-width:750px;
+
+  margin:30px auto;
+
+  padding:0 20px;
+
+}
+
+.entry-btn{
+
+  display:inline-block;
+
+  margin-top:14px;
+
+  padding:10px 24px;
+
+  background:#E48893;
+
+  color:white;
+
+  text-decoration:none;
+
+  border-radius:10px;
+
+  font-size:15px;
+
+  transition: background 0.2s ease;
+
+}
+
+.entry-btn:hover{
+
+  background:red;
+    color:#FFF9E6;
+
+}
+.two-col{
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap:12px;
+
+  margin:16px 0;
+
+}
+
+.two-col img{
+
+  width:100%;
+
+  border-radius:8px;
+
 }
         </style>
         <script>
@@ -230,32 +267,50 @@ body {
         <div class="nav-wrap">
             <button class="hamburger" id="menuBtn">☰</button>
 <div class="menu-list" id="menuList">
-            <a href="index.html">首页</a> 
+<a href="index.html">首页</a> 
 <a href="liuyan.html">留言</a> 
 <a href="photo.html">相册</a> 
 <a href="video.html">视频展示</a> 
 <a href="download.html">资源分享</a> 
-<a href="bmfile.html">秘密花园</a>
+<a href="garden.html">光影花园</a>
 </div>
         </div>
-        <br> <br> <br> <br>
+        <br> <br>
         <center>
             
-<form id="loginForm" onsubmit="return validateAndRedirect()">
-    <b><label for="password">隐私网页密码:</label></b><br><br>
-    <input type="password" id="password" name="password" placeholder="这里藏着关于我的秘密，是你不晓得的哦！" style="width:350px;" title="知道密码就赶紧输入，别磨叽" required>
-    <br><br>
-<button type="submit">确定</button>
-    <input type="reset" value="重置" >
-</form>
-
-            <br> <br> <br> <br>
+       <div class="container" >
+  <div class="note-item">
+   <center> <p style="font-weight: bold;">亲友婚礼纪实合集</p> </center>
+    <p>留存身边人的甜蜜时刻，默默记录每一个美好瞬间。</p>
+    <center><a href="wedding.html" class="entry-btn">🔒查看现场纪录视频</a></center>
+  </div>
+  <div class="note-item">
+<center><p style="font-weight: bold;">上海迪士尼乐园</p></center>
+    <p>寒冬腊月的暖阳，游乐项目的刺激，能够带来不一般的视觉冲击与快乐体验。Have a Magical Day!</p>
+   <center>
+ <div class="two-col">      
+      <img src="master/img/迪士尼门票.jpg" alt="迪士尼门票">
+      <img src="master/img/迪士尼城堡.jpg" alt="迪士尼城堡">
+ </div>
+   </center>
+</div>
+      </div>     
+            
+            <br> <br>
             <hr>
             <a href="jszc.html">
             <h5>skyfly 版权所有</h5>
             </a>
         </center>
-<script src="szpw.js"></script>
+
+<!--缩略图片放大弹窗-->
+<div id="myModal" class="modal">
+  <span class="close">&times;</span>
+  <img class="image" id="img01">
+  <div id="caption"></div>
+</div>
+<script src="picbig.js"></script>
+
         <script>
             const btn = document.getElementById('menuBtn');
             const menu = document.getElementById('menuList');
