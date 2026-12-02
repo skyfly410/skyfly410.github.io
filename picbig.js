@@ -1,4 +1,4 @@
-// 缩略图片查看详情功能
+// 点击缩略图片放大查看功能
 var modal = document.getElementById("myModal");
 var img = document.getElementById("img01");
 var modalImg = document.getElementsByClassName("image");
@@ -6,7 +6,7 @@ var captionText = document.getElementById("caption");
 var closeBtn = document.getElementsByClassName("close")[0];
 
 // 获取所有图片容器
-var images = document.querySelectorAll('.image-container .image');
+var images = document.querySelectorAll('.two-col img');
 
 // 点击图片时执行的函数
 function openModal(event) {
