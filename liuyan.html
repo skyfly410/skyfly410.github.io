@@ -223,6 +223,27 @@ body {
         margin:8px auto;
     }
     
+.custom-select {
+  appearance: none;
+  -webkit-appearance: none; 
+  outline: none;
+  border: 1px solid #666; /* 边框颜色 */
+  background: white; /* 背景色 */
+  padding: 3px 100px 3px 12px; /* 内边距：上 右 下 左，右侧留出箭头位置 */
+  border-radius: 2px;
+  font-size: 18px;
+  color: black;
+  cursor: pointer;
+  /* svg下拉箭头样式 */
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='10' fill='%234488dd'%3E%3Cpath d='M0 0l6 6 6-6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center; /* 箭头靠右居中 */
+}
+    
+.custom-select:focus {
+  border-color: black;
+}
+
     .file-btn {
     padding: 10px 20px;
     font-size: 16px;
@@ -287,7 +308,7 @@ s.parentNode.insertBefore(hm, s);
 style="width: 300px;padding:6px;" required><br><br><br>
 
 <b><label>性别:</label></b><br><br>
-<select name="性别" title="请选择您的性别" class="my-select" required>
+<select class="custom-select" name="性别" title="请选择您的性别" class="my-select" required>
 <option value="">请选择您的性别</option>
 <option value="男">男</option>
 <option value="女">女</option>
