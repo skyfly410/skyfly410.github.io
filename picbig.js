@@ -12,7 +12,7 @@ var images = document.querySelectorAll('.two-col img');
 function openModal(event) {
   modal.style.display = "block";
   img.src = this.src;
-  captionText.innerHTML = this.alt;
+  captionText.innerHTML = "";
 }
 
 // 关闭按钮时执行的函数
