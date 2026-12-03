@@ -186,9 +186,18 @@ body {
 <center>
 <details>
 <summary
-title="点我查看简介内容"
 style="border:none;background-color:#b8e4ff;color:#808080;padding:20px;width:95px;border-radius:50px;cursor:pointer;font-size:19px;" 
-onmouseover="this.style.background='#a9e1ff';this.style.color='#444';"
+onmouseover="this.style.background='#a9e1ff';
+this.style.color='#444';
+if(this.parentElement.open){
+      this.title=
+'可以把我收起来了'
+;
+    }else{
+      this.title=
+'点我查看简介内容'
+;
+    }"
 onmouseout="this.style.background='#b8e4ff';
 this.style.color='#777777';">
 简介详情
