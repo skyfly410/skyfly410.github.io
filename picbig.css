@@ -5,19 +5,30 @@
 }
 
 @media screen and (max-width:768px) {
-  .image {
+    .image {
     max-width: 100%;
-    max-height: 38%;
+    max-height: auto;
+    margin-top: 195px;
   }
 }
 
-.image {
-  width: 100%;
-  height: 80%;
+@media screen and (min-width:769px) {
+  .image {
+  width: 900px;
+  height: auto;
   cursor: pointer;
   transition: transform 0.2s ease;
   border: none;
   outline: none;
+  position: fixed;
+  left:280px;
+  top:100px;
+  background:rgba(0,0,0,0.85);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:99;
+}
 }
 
 .image:hover {
