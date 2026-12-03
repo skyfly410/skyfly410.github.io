@@ -4,6 +4,7 @@
   margin: 0;
 }
 
+/*只对手机生效，不影响电脑*/
 @media screen and (max-width:768px) {
     .image {
     max-width: 100%;
@@ -12,6 +13,7 @@
   }
 }
 
+/*只对电脑生效，不影响手机*/
 @media screen and (min-width:769px) {
   .image {
   width: 900px;
